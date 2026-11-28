@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Gemfall: Catch the sparkle. Dodge the rocks. | A Silverlight DevTech game</title>
+  <meta name="description" content="Gemfall is a free space catching game for kids and grown-ups: slide your star scoop to catch falling stars, gems and bonus multipliers while dodging space rocks. Endless and 60-second Time Attack modes, works offline, no ads, no accounts.">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech">
+  <meta name="theme-color" content="#0a0f2c">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Gemfall: Catch the sparkle. Dodge the rocks.">
+  <meta property="og:description" content="Catch falling stars and gems, build combos and dodge space rocks.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.base.css">
+  <link rel="stylesheet" href="./shared/install.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="arcade">
+    <header class="arcade-header">
+      <a class="btn btn-back" id="more-games" href="https://lance6x5.github.io/" aria-label="More games (Silverlight DevTech homepage)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-back-label">More games</span>
+      </a>
+      <h1 class="brand"><img src="./icons/logo-dark.svg" alt="Gemfall" width="144" height="40"></h1>
+      <div class="controls">
+        <div class="mode-toggle" role="group" aria-label="Difficulty">
+          <button type="button" id="mode-kid" aria-pressed="true">Kid</button>
+          <button type="button" id="mode-pro" aria-pressed="false">Pro</button>
+        </div>
+        <button type="button" class="btn btn-icon" id="btn-help" aria-label="How to play" title="How to play">?</button>
+        <button type="button" class="btn btn-icon" id="btn-mute" aria-label="Mute" aria-pressed="false" title="Mute (all arcade games)">♪</button>
+        <button type="button" class="btn btn-icon" id="btn-pause" aria-label="Pause" title="Pause (P)">II</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas id="game" tabindex="0" role="img" aria-label="Gemfall game area. Slide the star scoop left and right by dragging, with the arrow keys or by tilting your device to catch falling stars, gems and multipliers while dodging space rocks."></canvas>
+      <button type="button" class="btn tilt-btn" id="btn-tilt" aria-pressed="false" hidden>Enable tilt</button>
+      <noscript><p class="noscript">Gemfall needs JavaScript to run.</p></noscript>
+    </main>
+
+    <footer class="arcade-footer">
+      <p class="studio-credit">
+        <img src="./icons/silverlight-mark.svg" alt="" width="16" height="16">
+        <span>A Silverlight DevTech project</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>© 2026 Silverlight DevTech</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://github.com/lance6x5/gem-catcher/blob/main/LICENSE.md">Noncommercial license</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://lance6x5.github.io/">More apps</a>
+      </p>
+      <div class="footer-meta">
+        <span data-version>Gemfall v1.0.0</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-feedback></span>
+        <span class="sep" aria-hidden="true" hidden>·</span>
+        <span id="visits" aria-live="polite" hidden></span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "gem-catcher",
+  "private": true,
+  "description": "Gemfall: Catch the sparkle. Dodge the rocks. A Silverlight DevTech game. Zero dependencies, no build step; this file only marks .js files as ES modules for `node --test`.",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "Silverlight DevTech",
+  "scripts": {
+    "test": "node --test"
+  }
+}
