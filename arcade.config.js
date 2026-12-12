@@ -10,38 +10,31 @@ export default {
   counter: { owner: 'lance6x5' }, // visit counter key: lance6x5.github.io/gem-catcher (false to disable)
   // Keys the smoke test presses: Space starts the selected mode (Endless by default), arrows steer.
   smoke: { keys: ['Space', 'ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft'] },
-  theme: {
-    bg: '#0a0f2c',
-    bg2: '#141b4a',
-    surface: '#202a6b',
-    text: '#f5f7ff',
-    muted: '#b9c1ea',
-    accent: '#7c4dff', // amethyst
-    accent2: '#2de2c0', // emerald mint
-    accent3: '#ffc93c', // star gold
-    danger: '#ff5d6c'
-  },
+  // No `theme` here on purpose: the light and dark cabinet colours live in style.css (prefers-color-scheme),
+  // and the kit would otherwise pin the old colours as inline styles.
   howToPlay: {
-    goal: 'Slide your star scoop left and right to catch falling stars and sparkly gems. Watch out for the grey space rocks! Catch lots in a row for a combo, and grab the glowing x2 and x3 orbs to multiply your points.',
+    goal: 'Slide the velvet tray left and right to catch the falling gems. Keep clear of the grey rocks! Catch several in a row for a combo, and grab a brass loupe to multiply your points. Every gem you catch goes into your collection drawer.',
     keyboard: [
-      ['← → (or A D)', 'Move the scoop'],
+      ['← → (or A D)', 'Move the tray'],
       ['← → on the start screen', 'Choose Endless or Time Attack'],
       ['Space / Enter', 'Start'],
       ['P / Esc', 'Pause']
     ],
     touch: [
-      ['Drag anywhere', 'Move the scoop (it follows your finger)'],
-      ['Tap a mode card', 'Start Endless or Time Attack'],
+      ['Drag anywhere', 'Move the tray (it follows your finger)'],
+      ['Tap a game', 'Start Endless or Time Attack'],
       ['Enable tilt', 'Steer by tilting your phone or tablet (if it has a tilt sensor)'],
       ['Pause button', 'Pause']
     ],
-    kid: 'A wider scoop, slower items, fewer rocks and 5 hearts in Endless. A rock bump only stuns you for a moment in Time Attack.',
-    pro: 'A narrower scoop, faster items, more rocks and only 3 hearts. Everything speeds up as you go.',
+    kid: 'A wider tray, slower falls, fewer rocks and 5 hearts in Endless. A rock only slows you for a moment in Time Attack.',
+    pro: 'A narrower tray, faster falls, more rocks (some drift sideways) and only 3 hearts. Everything speeds up as you go.',
     tips: [
-      'Endless: play until your hearts run out. Time Attack: score as much as you can in 60 seconds (a rock costs 20 points and your combo).',
-      'Every 5 catches in a row raises your combo multiplier, up to x5. Letting a star or gem fall resets it.',
-      'Stars are worth 10, gems 25. x2 and x3 orbs multiply everything for 8 seconds.',
-      'Best scores are saved for each mode and each difficulty.'
+      'Smooth cabochons (amber, opal) are worth 10 points; cut gems (emerald, ruby, sapphire, diamond) 25.',
+      'A dark shadow on the velvet shows where a rock will land.',
+      'Every 5 catches in a row raises your combo, up to ×5. Letting a gem fall resets it.',
+      'A ×2 or ×3 loupe multiplies everything for 8 seconds.',
+      'Endless: play until your hearts run out. Time Attack: 60 seconds, and a rock costs 20 points and your combo.',
+      'Best scores are kept for each game and each difficulty, and your cabinet keeps every gem you have ever caught.'
     ]
   }
 };

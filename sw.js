@@ -7,7 +7,7 @@
 // Cross-origin requests (e.g. the anonymous visit counter) are never cached or intercepted.
 
 const GAME_ID = 'gem-catcher';
-const CACHE_VERSION = '1.0.0';
+const CACHE_VERSION = '1.1.0';
 const CACHE_PREFIX = `familyArcade-${GAME_ID}-`;
 const CACHE = `${CACHE_PREFIX}v${CACHE_VERSION}`;
 
@@ -18,6 +18,7 @@ const ASSETS = [
   './style.css',
   './game.js',
   './logic.js', // list EVERY game-specific module and asset (tests/kit.test.mjs checks)
+  './specimens.js',
   './arcade.config.js',
   './version.js',
   './manifest.json',
@@ -32,6 +33,10 @@ const ASSETS = [
   './shared/scores.js',
   './shared/ui.js',
   './shared/visits.js',
+  './fonts/marcellus-latin-400-normal.woff2',
+  './fonts/red-hat-display-latin-400-normal.woff2',
+  './fonts/red-hat-display-latin-500-normal.woff2',
+  './fonts/red-hat-display-latin-700-normal.woff2',
   './icons/logo.svg',
   './icons/logo-dark.svg',
   './icons/mark.svg',

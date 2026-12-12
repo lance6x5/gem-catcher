@@ -241,6 +241,70 @@ export function tiltToVelocity(gamma, deadzone = 3, full = 25) {
   return Math.sign(gamma) * clamp((a - deadzone) / (full - deadzone), 0, 1);
 }
 
+// ---------------------------------------------------------------- specimens + collection
+
+/**
+ * What a caught item turns out to be. Cabochons are the 10-point 'star' items, faceted stones
+ * the 25-point 'gem' items; `weight` sets how often each one turns up within its kind
+ * (a diamond is the rare find). Purely cosmetic: points come from ITEMS.
+ */
+export const SPECIMENS = {
+  amber: { kind: 'star', name: 'Amber', cut: 'Cabochon', weight: 1 },
+  opal: { kind: 'star', name: 'Opal', cut: 'Cabochon', weight: 1 },
+  emerald: { kind: 'gem', name: 'Emerald', cut: 'Step cut', weight: 3 },
+  ruby: { kind: 'gem', name: 'Ruby', cut: 'Oval brilliant', weight: 3 },
+  sapphire: { kind: 'gem', name: 'Sapphire', cut: 'Round brilliant', weight: 3 },
+  diamond: { kind: 'gem', name: 'Diamond', cut: 'Round brilliant', weight: 1 }
+};
+export const SPECIMEN_IDS = Object.keys(SPECIMENS);
+
+/** Pick the specimen for a falling 'star' or 'gem' from one random number in [0, 1). */
+export function pickSpecimen(kind, r) {
+  const ids = SPECIMEN_IDS.filter((id) => SPECIMENS[id].kind === kind);
+  if (!ids.length) return null;
+  const total = ids.reduce((s, id) => s + SPECIMENS[id].weight, 0);
+  let x = clamp(r, 0, 0.999999) * total;
+  for (const id of ids) {
+    x -= SPECIMENS[id].weight;
+    if (x < 0) return id;
+  }
+  return ids[ids.length - 1];
+}
+
+/** A collection with every specimen at 0. */
+export function emptyCabinet() {
+  return Object.fromEntries(SPECIMEN_IDS.map((id) => [id, 0]));
+}
+
+/** Read a saved collection (JSON text). Anything unreadable or unknown counts as 0, never throws. */
+export function parseCabinet(raw) {
+  const cab = emptyCabinet();
+  let data = null;
+  try {
+    data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  } catch {
+    return cab;
+  }
+  if (!data || typeof data !== 'object') return cab;
+  for (const id of SPECIMEN_IDS) {
+    const n = Number(data[id]);
+    if (Number.isFinite(n) && n > 0) cab[id] = Math.min(Math.floor(n), 1e9);
+  }
+  return cab;
+}
+
+/** Add `n` of one specimen. Returns a new collection; unknown ids are ignored. */
+export function addSpecimen(cab, id, n = 1) {
+  const next = { ...emptyCabinet(), ...cab };
+  if (SPECIMENS[id]) next[id] = Math.min((next[id] || 0) + n, 1e9);
+  return next;
+}
+
+/** How many specimens a collection holds in total. */
+export function cabinetTotal(cab) {
+  return SPECIMEN_IDS.reduce((s, id) => s + (cab?.[id] || 0), 0);
+}
+
 /** Seeded PRNG (mulberry32) so tests and replays are deterministic. */
 export function rng(seed = 1) {
   let a = seed >>> 0;

@@ -35,7 +35,8 @@ Rules of the road:
   behaviour configurable through `arcade.config.js`.
 - All storage goes through the kit store (keys prefixed `familyArcade:gem-catcher:`); the only global key is
   `familyArcade:muted`.
-- Relative paths only (`./`), no external requests other than the anonymous visit counter, original art only.
+- Relative paths only (`./`), no external requests other than the anonymous visit counter (fonts are bundled in `fonts/`), original art only.
+- Colours are tokens in `style.css` (light and dark); `game.js` reads the `--case-*`, `--tray-*` and `--gem-*` tokens for the canvas.
 - When you add a file the game needs at runtime, add it to `ASSETS` in `sw.js` (a test checks this).
 - Never commit secrets or `.env` files.
 

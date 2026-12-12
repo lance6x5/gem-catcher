@@ -1,14 +1,14 @@
 {
   "name": "Gemfall: Catch the sparkle. Dodge the rocks.",
   "short_name": "Gemfall",
-  "description": "Catch falling stars and gems, build combos and dodge space rocks. A Silverlight DevTech game.",
+  "description": "Catch falling gems in a velvet tray, build combos, dodge the rocks and fill your specimen cabinet. A Silverlight DevTech game.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0a0f2c",
-  "theme_color": "#0a0f2c",
+  "background_color": "#120c08",
+  "theme_color": "#120c08",
   "categories": ["games", "kids", "entertainment"],
   "icons": [
     { "src": "./icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

@@ -232,3 +232,64 @@ test('tiltToVelocity has a dead zone, is symmetric and saturates', () => {
   assert.ok(tiltToVelocity(10) > 0 && tiltToVelocity(10) < 1);
   assert.equal(tiltToVelocity(-10), -tiltToVelocity(10));
 });
+
+// ---------------------------------------------------------------- specimens + collection drawer
+
+test('pickSpecimen: cabochons for stars, cut gems for gems, diamonds are the rare find', async () => {
+  const { SPECIMENS, pickSpecimen } = await import('../logic.js');
+  const counts = {};
+  for (let i = 0; i < 1000; i++) {
+    const id = pickSpecimen('gem', i / 1000);
+    assert.equal(SPECIMENS[id].kind, 'gem');
+    counts[id] = (counts[id] || 0) + 1;
+  }
+  assert.deepEqual(Object.keys(counts).sort(), ['diamond', 'emerald', 'ruby', 'sapphire']);
+  assert.ok(counts.diamond < counts.emerald / 2, 'diamonds are rarer');
+  for (const r of [0, 0.49, 0.5, 0.99, 1]) assert.equal(SPECIMENS[pickSpecimen('star', r)].kind, 'star');
+  assert.equal(pickSpecimen('rock', 0.5), null, 'rocks are not specimens');
+});
+
+test('cabinet: saved collections load safely, add up and never mutate', async () => {
+  const { SPECIMEN_IDS, emptyCabinet, parseCabinet, addSpecimen, cabinetTotal } = await import('../logic.js');
+  assert.deepEqual(Object.keys(emptyCabinet()), SPECIMEN_IDS);
+  assert.deepEqual(parseCabinet('not json'), emptyCabinet(), 'garbage loads as empty');
+  assert.deepEqual(parseCabinet(null), emptyCabinet());
+  const loaded = parseCabinet(JSON.stringify({ ruby: 3, opal: '2', emerald: -4, diamond: 1.7, unicorn: 9 }));
+  assert.equal(loaded.ruby, 3);
+  assert.equal(loaded.opal, 2);
+  assert.equal(loaded.emerald, 0, 'negative counts are dropped');
+  assert.equal(loaded.diamond, 1, 'fractions are floored');
+  assert.equal('unicorn' in loaded, false, 'unknown specimens are ignored');
+  const next = addSpecimen(loaded, 'ruby');
+  assert.equal(next.ruby, 4);
+  assert.equal(loaded.ruby, 3, 'input untouched');
+  assert.equal(addSpecimen(loaded, 'unicorn').ruby, 3);
+  assert.equal(cabinetTotal(next), 4 + 2 + 1);
+  assert.equal(cabinetTotal(JSON.parse(JSON.stringify(next))), 7, 'round-trips through JSON');
+});
+
+test('specimen artwork: every specimen and the rocks have drawable SVG paths', async () => {
+  const { SPECIMEN_IDS } = await import('../logic.js');
+  const { ART, rockFacets, specimenSvg, rockSvg, loupeSvg } = await import('../specimens.js');
+  const pathOk = (d) => /^M[\d. LAZ-]+$/.test(d) && d.endsWith('Z');
+  for (const id of SPECIMEN_IDS) {
+    const a = ART[id];
+    assert.ok(a, `art for ${id}`);
+    if (a.shape === 'facets') {
+      assert.ok(a.facets.length >= 17, `${id} is faceted`);
+      assert.equal(a.tones.length, 5);
+      for (const f of a.facets) {
+        assert.ok(pathOk(f.d), `${id} path`);
+        assert.ok(f.t >= 0 && f.t <= 4);
+      }
+    } else assert.ok(pathOk(a.outline), `${id} outline`);
+    const svg = specimenSvg(id);
+    assert.match(svg, /^<svg[^>]+aria-hidden="true"/);
+    assert.doesNotMatch(svg, /style=/, 'no inline styles (the CSP blocks them)');
+  }
+  const r1 = rockFacets(0.3);
+  assert.deepEqual(r1, rockFacets(0.3), 'rocks are deterministic per seed');
+  assert.notDeepEqual(r1.outline, rockFacets(0.6).outline);
+  assert.ok(r1.faces.every((f) => pathOk(f.d)));
+  for (const svg of [rockSvg(), loupeSvg()]) assert.doesNotMatch(svg, /style=/);
+});

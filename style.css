@@ -1,41 +1,957 @@
-/* Gemfall: game-specific styling on top of style.base.css (colours come from arcade.config.js). */
+/* Gemfall: the specimen cabinet. Game-specific styling on top of the kit's style.base.css.
+   Light theme = a bright museum gallery (pale wall, oak trim, a glass case lined with linen).
+   Dark theme  = the jewel box (walnut cabinet, brass trim, black velvet).
+   Every colour lives in the tokens below; game.js reads the --case-* / --tray-* / --gem-* tokens for the canvas. */
+
+/* ---------------------------------------------------------------- fonts (vendored, see THIRD-PARTY-NOTICES.md) */
+@font-face {
+  font-family: "Marcellus";
+  src: url("./fonts/marcellus-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("./fonts/red-hat-display-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("./fonts/red-hat-display-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("./fonts/red-hat-display-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------- tokens */
+:root {
+  color-scheme: light dark;
+  --font: "Red Hat Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-label: "Marcellus", "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+  /* gallery (light) */
+  --page: #ece9e3;
+  --panel: #f9f7f3;
+  --panel-2: #f0ece5;
+  --ink: #22180f;
+  --ink-muted: #5a4d3f;
+  --line: #857256;
+  --frame: #c7a777; /* pale oak */
+  --frame-2: #a8875a;
+  --frame-grain: #b9986a;
+  --brass: #977020;
+  --brass-deep: #84611a;
+  --brass-ink: #6b4b0c;
+  --brass-fill: #c99a3d;
+  --on-brass: #22180f;
+  --danger: #a32216;
+  --focus: #6b4b0c;
+  --shadow: rgb(60 44 24 / 22%);
+  --loupe-glass: rgb(205 225 232 / 75%);
+  --loupe-ink: #22180f;
+
+  /* the case and everything drawn in it (canvas) */
+  --case: #e2e4df;
+  --case-2: #d4d8d1;
+  --case-nap: rgb(40 50 45 / 7%);
+  --case-glass: rgb(255 255 255 / 55%);
+  --case-ink: #22180f;
+  --case-muted: #4a4237;
+  --case-plate: rgb(249 247 243 / 92%);
+  --tray-velvet: #5c1627;
+  --tray-velvet-2: #3a0c18;
+  --tray-rim: #b38d58;
+  --tray-rim-2: #7a5a2f;
+  --gem-edge: #1d1712;
+  --shadow-ink: rgb(30 24 18 / 30%);
+
+  /* the kit's variables, mapped onto the cabinet */
+  --bg: var(--page);
+  --bg-2: var(--panel);
+  --surface: var(--panel);
+  --text: var(--ink);
+  --muted: var(--ink-muted);
+  --accent: var(--brass-fill);
+  --accent-2: var(--brass);
+  --accent-3: var(--brass-ink);
+  --radius: 4px;
+  --tap: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #120c08;
+    --panel: #21170f;
+    --panel-2: #2c2016;
+    --ink: #f2eadc;
+    --ink-muted: #c4b59e;
+    --line: #8a6c4a;
+    --frame: #3b2717; /* walnut */
+    --frame-2: #24170d;
+    --frame-grain: #47301d;
+    --brass: #d4ae5c;
+    --brass-deep: #9c7a30;
+    --brass-ink: #e2c077;
+    --brass-fill: #d4ae5c;
+    --on-brass: #1a1108;
+    --danger: #ff7c68;
+    --focus: #e2c077;
+    --shadow: rgb(0 0 0 / 55%);
+    --loupe-glass: rgb(150 185 200 / 30%);
+    --loupe-ink: #f2eadc;
+
+    --case: #0d0b0f;
+    --case-2: #1e1922;
+    --case-nap: rgb(255 255 255 / 5%);
+    --case-glass: rgb(255 255 255 / 0%);
+    --case-ink: #f2eadc;
+    --case-muted: #c2b5a2;
+    --case-plate: rgb(28 20 14 / 92%);
+    --tray-velvet: #6b1a2d;
+    --tray-velvet-2: #3d0b18;
+    --tray-rim: #6a4627;
+    --tray-rim-2: #2e1c0f;
+    --gem-edge: #f6efe2;
+    --shadow-ink: rgb(0 0 0 / 55%);
+  }
+}
+
+/* ---------------------------------------------------------------- page */
+html,
+body {
+  background: var(--page);
+}
 
 body {
-  background:
-    radial-gradient(1000px 520px at 85% -10%, rgb(124 77 255 / 20%), transparent 60%),
-    radial-gradient(900px 520px at -10% 110%, rgb(45 226 192 / 14%), transparent 60%),
-    var(--bg);
+  font-family: var(--font);
+}
+
+::selection {
+  background: var(--brass-fill);
+  color: var(--on-brass);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- header: the cabinet's top rail */
+.arcade-header {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 10px 14px 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  max-width: none;
+}
+
+.brand-name {
+  font: 400 1.6rem/1 var(--font-label);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 0.95rem/1 var(--font);
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, transform 120ms ease-out;
+}
+
+.btn:hover {
+  border-color: var(--brass);
+  background: var(--panel-2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  border-color: var(--line);
+  background: var(--panel);
+  transform: none;
+}
+
+.btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.btn-primary {
+  background: var(--brass-fill);
+  border-color: var(--brass-deep);
+  color: var(--on-brass);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--brass-fill);
+  border-color: var(--ink);
+}
+
+.arcade-header .pwa-install-btn {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 0.95rem/1 var(--font);
+}
+
+.arcade-header .pwa-install-btn:hover {
+  border-color: var(--brass);
+}
+
+/* ---------------------------------------------------------------- the case (canvas) in its frame */
+.stage {
+  margin: 0;
+}
+
+.case {
+  position: absolute;
+  inset: 12px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .stage canvas {
+  border-radius: 3px;
   box-shadow:
-    0 0 0 2px rgb(45 226 192 / 28%),
-    0 0 26px rgb(124 77 255 / 26%),
-    0 18px 40px rgb(0 0 0 / 45%);
+    0 0 0 1px var(--brass-deep),
+    0 0 0 7px var(--frame),
+    0 0 0 8px var(--brass-deep),
+    0 16px 34px var(--shadow);
 }
 
-.arcade-dialog {
-  border-color: rgb(124 77 255 / 65%);
+.stage canvas:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 10px;
 }
 
-/* "Enable tilt" (touch devices with a tilt sensor): shown on the start screen only, never during play. */
-.tilt-btn {
+/* ---------------------------------------------------------------- start panel: the vitrine label set over the velvet */
+.vitrine {
   position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 16px;
+  color: var(--case-ink);
+  text-align: center;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass-deep) transparent;
+}
+
+.vitrine[hidden] {
+  display: none !important;
+}
+
+.vitrine-title {
+  margin: 0;
+  font: 400 clamp(2.4rem, 7vw, 3.6rem)/1 var(--font-label);
+  letter-spacing: 0.08em;
+  color: var(--case-ink);
+}
+
+.vitrine-tagline {
+  margin: -6px 0 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--case-muted);
+}
+
+.vitrine .mode-toggle {
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--case-plate);
+}
+
+.vitrine .mode-toggle button {
+  min-width: 72px;
+  min-height: 44px;
+  border-radius: 4px;
+  color: var(--case-muted);
+  font: 500 0.95rem/1 var(--font);
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.vitrine .mode-toggle button:hover {
+  color: var(--case-ink);
+}
+
+.vitrine .mode-toggle button[aria-pressed="true"] {
+  background: var(--brass-fill);
+  color: var(--on-brass);
+  font-weight: 700;
+}
+
+.mode-note {
+  margin: -6px 0 0;
+  font-size: 0.9rem;
+  color: var(--case-muted);
+}
+
+.variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(520px, 100%);
+}
+
+.variant {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 128px;
+  padding: 18px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--case-plate);
+  color: var(--case-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* inner hairline: the mount of a museum label */
+.variant::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.variant:hover {
+  border-color: var(--brass);
+}
+
+.variant:active {
+  transform: translateY(1px);
+}
+
+.variant[aria-pressed="true"] {
+  border-color: var(--brass);
+  box-shadow: 0 0 0 2px var(--brass), 0 10px 24px var(--shadow);
+}
+
+.variant[aria-pressed="true"]::before {
+  border-color: var(--brass);
+  opacity: 1;
+}
+
+.variant-name {
+  font: 400 1.45rem/1.1 var(--font-label);
+  letter-spacing: 0.04em;
+}
+
+.variant-desc {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--case-muted);
+}
+
+.variant-best {
+  margin-top: auto;
+  font: 400 0.8rem/1 var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--case-muted);
+}
+
+.variant-best b {
+  font: 700 1rem/1 var(--font);
+  letter-spacing: 0;
+  color: var(--brass-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: min(440px, 100%);
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.legend-art svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+  color: var(--gem-edge);
+}
+
+.legend-name {
+  font: 400 0.78rem/1.2 var(--font-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.legend-pts {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brass-ink);
+}
+
+.legend-danger .legend-pts {
+  color: var(--danger);
+}
+
+.keys-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--case-muted);
+}
+
+kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font: 700 0.8rem/1.4 var(--font);
+}
+
+@media (pointer: coarse) {
+  .keys-hint {
+    display: none;
+  }
+}
+
+.tilt-btn {
   min-height: var(--tap);
   padding: 0 18px;
-  border-color: var(--accent-2);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  z-index: 2;
+  gap: 8px;
 }
 
 .tilt-btn[aria-pressed="true"] {
-  background: var(--accent-2);
-  color: #062a24;
+  background: var(--brass-fill);
+  border-color: var(--brass-deep);
+  color: var(--on-brass);
 }
 
 .tilt-btn[hidden] {
   display: none;
+}
+
+.vitrine-intro,
+.vitrine-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.variant:focus-visible {
+  outline-offset: 5px;
+}
+
+/* Wide cases: a museum label on the left, the two games on the right. */
+@media (min-width: 900px) and (min-height: 620px) {
+  .vitrine {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    padding: 32px 56px;
+    text-align: left;
+  }
+  .vitrine-intro {
+    flex: 1 1 0;
+    max-width: 430px;
+    align-items: flex-start;
+  }
+  .vitrine-play {
+    flex: 1 1 0;
+    max-width: 360px;
+  }
+  .vitrine-title {
+    font-size: clamp(3.4rem, 5.4vw, 4.6rem);
+  }
+  .vitrine-title::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 1px;
+    margin-top: 16px;
+    background: var(--brass);
+  }
+  .vitrine-tagline {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+  }
+  .mode-note {
+    margin: -4px 0 6px;
+  }
+  .variants {
+    grid-template-columns: 1fr;
+  }
+  .variant {
+    align-items: flex-start;
+    min-height: 0;
+    padding: 18px 20px 16px;
+    text-align: left;
+  }
+  .variant-best {
+    margin-top: 6px;
+  }
+  .legend {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 22px;
+    width: auto;
+  }
+}
+
+/* the loupe artwork in the legend */
+.loupe-ring {
+  fill: var(--loupe-glass);
+  stroke: var(--brass);
+}
+
+.loupe-handle {
+  stroke: var(--brass-deep);
+}
+
+.loupe-ink {
+  fill: var(--loupe-ink);
+}
+
+/* ---------------------------------------------------------------- the collection drawer under the case */
+.drawer {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 6px 12px;
+  width: min(var(--case-w, 100%), calc(100% - 24px));
+  margin: 4px auto 0;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--brass-deep);
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, var(--frame-grain) 46px 47px, transparent 47px 83px, var(--frame-grain) 83px 84px),
+    var(--frame);
+  box-shadow: 0 8px 18px var(--shadow);
+}
+
+.drawer-title {
+  margin: 0;
+  font: 400 0.82rem/1.2 var(--font-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.drawer-note {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  margin: 0;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.drawer-slots {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 46px;
+  padding: 5px 8px;
+  border: 1px solid var(--brass-deep);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--ink);
+  transition: background-color 240ms ease-out, box-shadow 240ms ease-out;
+}
+
+.slot svg {
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  color: var(--gem-edge);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease-out;
+}
+
+.slot-name {
+  font: 400 0.82rem/1.1 var(--font-label);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot-pts {
+  grid-column: 2;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.slot-count {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+  font: 700 1.05rem/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot.is-empty svg {
+  opacity: 0.38;
+}
+
+.slot.is-empty .slot-count {
+  color: var(--ink-muted);
+}
+
+.slot.is-new {
+  background: var(--panel-2);
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+
+.slot.is-new svg {
+  transform: scale(1.18);
+}
+
+/* ---------------------------------------------------------------- footer */
+.arcade-footer {
+  padding: 8px 12px 10px;
+  color: var(--ink-muted);
+}
+
+.arcade-footer a,
+.link-btn {
+  color: var(--ink);
+  text-decoration-color: var(--brass);
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- dialogs (How to Play, Pause, Game over) */
+.arcade-dialog {
+  width: min(500px, 92vw);
+  padding: 22px 24px;
+  border: 1px solid var(--brass-deep);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 0 0 5px var(--frame), 0 0 0 6px var(--brass-deep), 0 24px 60px var(--shadow);
+  scrollbar-color: var(--brass-deep) var(--panel-2);
+}
+
+.arcade-dialog::backdrop {
+  background: rgb(10 7 4 / 62%);
+}
+
+.arcade-dialog h2 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font: 400 1.6rem/1.15 var(--font-label);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.arcade-dialog h3 {
+  margin: 18px 0 6px;
+  font: 400 0.85rem/1.2 var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-ink);
+}
+
+.arcade-dialog .muted {
+  color: var(--ink-muted);
+}
+
+.score-list dt {
+  color: var(--ink-muted);
+}
+
+.score-list dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-list dd.big {
+  font: 400 2.2rem/1 var(--font-label);
+  color: var(--brass-ink);
+}
+
+.gameover.is-new h2 {
+  color: var(--brass-ink);
+}
+
+/* the kit's "★ ★ ★" becomes three small brilliants */
+.celebrate {
+  height: 30px;
+  margin: 0 0 8px;
+  font-size: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cg stroke='%23000' stroke-opacity='.35' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M12 3h14l8 8-15 17L4 11z' fill='%23c51d3e'/%3E%3Cpath d='M53 2h14l9 9-16 18-16-18z' fill='%2347c1f0'/%3E%3Cpath d='M94 3h14l8 8-15 17-15-17z' fill='%23139760'/%3E%3C/g%3E%3Cpath d='M12 3h7l-3 8H4zM53 2h7l-3 9h-13zM94 3h7l-3 8H86z' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.dialog-actions .btn {
+  min-width: 140px;
+}
+
+.feedback-menu {
+  border-radius: 4px;
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+/* Medium widths: count beside the stone, the name underneath. */
+@media (min-width: 601px) and (max-width: 999px) {
+  .slot {
+    grid-template-columns: auto 1fr;
+    gap: 2px 6px;
+  }
+  .slot svg {
+    grid-row: auto;
+  }
+  .slot-count {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .slot-name {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .slot-pts {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- narrow screens */
+@media (max-width: 600px) {
+  .arcade-header {
+    padding: 8px 8px 4px;
+    gap: 6px;
+  }
+  .controls {
+    order: 0;
+    width: auto;
+    gap: 6px;
+  }
+  .brand {
+    margin-right: auto;
+    gap: 8px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-name {
+    font-size: 1.35rem;
+  }
+  .btn-back-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .btn-back {
+    padding: 0;
+    width: var(--tap);
+  }
+  .case {
+    inset: 10px 10px 6px;
+  }
+  .vitrine {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+  .variants {
+    gap: 8px;
+  }
+  .variant {
+    min-height: 118px;
+    padding: 16px 8px 12px;
+  }
+  .variant-name {
+    font-size: 1.2rem;
+  }
+  .variant-desc {
+    font-size: 0.82rem;
+  }
+  .drawer {
+    width: calc(100% - 20px);
+    padding: 6px 8px 8px;
+  }
+  .drawer {
+    gap: 5px 8px;
+  }
+  .drawer-slots {
+    gap: 4px;
+  }
+  .slot {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 4px;
+    min-height: 40px;
+    padding: 4px;
+  }
+  .slot svg {
+    grid-row: auto;
+    width: 24px;
+    height: 24px;
+  }
+  .slot-name,
+  .slot-pts {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .slot-count {
+    grid-row: auto;
+    grid-column: auto;
+    font-size: 0.95rem;
+  }
+  .arcade-footer {
+    padding: 6px 8px 8px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 601px) {
+  .vitrine {
+    gap: 10px;
+  }
+  .variant {
+    min-height: 110px;
+  }
+}
+
+/* Short screens (a phone on its side): give the case the room, keep the essentials. */
+@media (max-height: 520px) {
+  .arcade-header {
+    padding-top: 4px;
+    padding-bottom: 2px;
+  }
+  .drawer {
+    display: none;
+  }
+  .arcade-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 10px;
+    padding: 2px 8px 4px;
+  }
+  .vitrine {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 10px;
+  }
+  .vitrine-intro,
+  .vitrine-play {
+    gap: 8px;
+  }
+  .vitrine-tagline,
+  .mode-note,
+  .legend,
+  .keys-hint,
+  .variant-desc {
+    display: none;
+  }
+  .vitrine-title {
+    font-size: 2rem;
+  }
+  .variant {
+    min-height: 0;
+    padding: 12px 8px;
+  }
+}
+
+/* ---------------------------------------------------------------- motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .variant,
+  .slot,
+  .slot svg {
+    transition-duration: 1ms;
+  }
+  .btn:active,
+  .variant:active,
+  .slot.is-new svg {
+    transform: none;
+  }
+}
+
+@media print {
+  .drawer {
+    display: none;
+  }
 }

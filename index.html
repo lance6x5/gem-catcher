@@ -6,45 +6,93 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Gemfall: Catch the sparkle. Dodge the rocks. | A Silverlight DevTech game</title>
-  <meta name="description" content="Gemfall is a free space catching game for kids and grown-ups: slide your star scoop to catch falling stars, gems and bonus multipliers while dodging space rocks. Endless and 60-second Time Attack modes, works offline, no ads, no accounts.">
+  <meta name="description" content="Gemfall is a free catching game for kids and grown-ups: slide a jeweller's velvet tray to catch falling emeralds, rubies, sapphires and diamonds while dodging rough rocks, and fill your own specimen cabinet. Endless and 60-second Time Attack modes, works offline, no ads, no accounts.">
   <meta name="author" content="Silverlight DevTech">
   <meta name="copyright" content="© 2026 Silverlight DevTech">
-  <meta name="theme-color" content="#0a0f2c">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#ece9e3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#120c08" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="Gemfall: Catch the sparkle. Dodge the rocks.">
-  <meta property="og:description" content="Catch falling stars and gems, build combos and dodge space rocks.">
+  <meta property="og:description" content="Catch falling gems in a velvet tray, build combos, dodge the rocks and fill your specimen cabinet.">
   <meta property="og:type" content="website">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.json">
+  <link rel="preload" href="./fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/red-hat-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.base.css">
   <link rel="stylesheet" href="./shared/install.css">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="arcade">
+  <div class="arcade cabinet">
     <header class="arcade-header">
       <a class="btn btn-back" id="more-games" href="https://lance6x5.github.io/" aria-label="More games (Silverlight DevTech homepage)">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="btn-back-label">More games</span>
       </a>
-      <h1 class="brand"><img src="./icons/logo-dark.svg" alt="Gemfall" width="144" height="40"></h1>
+      <h1 class="brand">
+        <img src="./icons/mark.svg" alt="" width="34" height="34">
+        <span class="brand-name">Gemfall</span>
+      </h1>
       <div class="controls">
-        <div class="mode-toggle" role="group" aria-label="Difficulty">
-          <button type="button" id="mode-kid" aria-pressed="true">Kid</button>
-          <button type="button" id="mode-pro" aria-pressed="false">Pro</button>
-        </div>
-        <button type="button" class="btn btn-icon" id="btn-help" aria-label="How to play" title="How to play">?</button>
-        <button type="button" class="btn btn-icon" id="btn-mute" aria-label="Mute" aria-pressed="false" title="Mute (all arcade games)">♪</button>
-        <button type="button" class="btn btn-icon" id="btn-pause" aria-label="Pause" title="Pause (P)">II</button>
+        <button type="button" class="btn btn-icon" id="btn-help" aria-label="How to play" title="How to play"></button>
+        <button type="button" class="btn btn-icon" id="btn-mute" aria-label="Mute" aria-pressed="false" title="Mute (all arcade games)"></button>
+        <button type="button" class="btn btn-icon" id="btn-pause" aria-label="Pause" title="Pause (P)" disabled></button>
       </div>
     </header>
 
     <main class="stage" id="stage">
-      <canvas id="game" tabindex="0" role="img" aria-label="Gemfall game area. Slide the star scoop left and right by dragging, with the arrow keys or by tilting your device to catch falling stars, gems and multipliers while dodging space rocks."></canvas>
-      <button type="button" class="btn tilt-btn" id="btn-tilt" aria-pressed="false" hidden>Enable tilt</button>
+      <div class="case" id="case">
+        <canvas id="game" tabindex="0" role="img" aria-label="Gemfall play area: a velvet-lined case. Slide the velvet tray left and right by dragging, with the arrow keys or by tilting your device to catch falling gems and loupes while dodging the rocks."></canvas>
+      </div>
+
+      <section class="vitrine" id="start-panel" aria-labelledby="start-title">
+        <div class="vitrine-intro">
+          <h2 class="vitrine-title" id="start-title">Gemfall</h2>
+          <p class="vitrine-tagline">Catch the sparkle. Dodge the rocks.</p>
+
+          <div class="mode-toggle" role="group" aria-label="Difficulty">
+            <button type="button" id="mode-kid" aria-pressed="true">Kid</button>
+            <button type="button" id="mode-pro" aria-pressed="false">Pro</button>
+          </div>
+          <p class="mode-note" id="mode-note">Kid Mode: a wide tray, slower falls and 5 hearts.</p>
+
+          <ul class="legend" aria-label="What falls">
+            <li><span class="legend-art" data-art="opal"></span><span class="legend-name">Cabochon</span><span class="legend-pts">10 pt</span></li>
+            <li><span class="legend-art" data-art="emerald"></span><span class="legend-name">Cut gem</span><span class="legend-pts">25 pt</span></li>
+            <li><span class="legend-art" data-art="loupe"></span><span class="legend-name">Loupe</span><span class="legend-pts">×2 · ×3</span></li>
+            <li class="legend-danger"><span class="legend-art" data-art="rock"></span><span class="legend-name">Rock</span><span class="legend-pts">Avoid</span></li>
+          </ul>
+        </div>
+
+        <div class="vitrine-play">
+          <div class="variants" role="group" aria-label="Choose a game">
+            <button type="button" class="variant" data-variant="endless" aria-pressed="true">
+              <span class="variant-name">Endless</span>
+              <span class="variant-desc">Play until your hearts run out.</span>
+              <span class="variant-best">Best <b data-best="endless">—</b></span>
+            </button>
+            <button type="button" class="variant" data-variant="time" aria-pressed="false">
+              <span class="variant-name">Time Attack</span>
+              <span class="variant-desc">60 seconds. Catch all you can.</span>
+              <span class="variant-best">Best <b data-best="time">—</b></span>
+            </button>
+          </div>
+
+          <p class="keys-hint"><kbd>←</kbd> <kbd>→</kbd> choose · <kbd>Space</kbd> start · or tap a game</p>
+          <button type="button" class="btn tilt-btn" id="btn-tilt" aria-pressed="false" hidden>Enable tilt</button>
+        </div>
+      </section>
+
       <noscript><p class="noscript">Gemfall needs JavaScript to run.</p></noscript>
     </main>
+
+    <section class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <h2 class="drawer-title" id="drawer-title">Your cabinet</h2>
+      <ul class="drawer-slots" id="drawer-slots"></ul>
+      <p class="drawer-note" id="drawer-note">Every gem you catch is kept here.</p>
+    </section>
 
     <footer class="arcade-footer">
       <p class="studio-credit">
@@ -58,7 +106,7 @@
         <a href="https://lance6x5.github.io/">More apps</a>
       </p>
       <div class="footer-meta">
-        <span data-version>Gemfall v1.0.0</span>
+        <span data-version>Gemfall v1.1.0</span>
         <span class="sep" aria-hidden="true">·</span>
         <span data-feedback></span>
         <span class="sep" aria-hidden="true" hidden>·</span>
@@ -66,6 +114,7 @@
       </div>
     </footer>
   </div>
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
   <script type="module" src="./game.js"></script>
 </body>
 </html>
